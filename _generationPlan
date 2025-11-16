@@ -1,0 +1,89 @@
+{
+  "componentsToGenerate": [
+    "Navigation",
+    "Hero",
+    "ProductCategories",
+    "FeaturedCollections",
+    "LookbookPreview",
+    "InstagramFeed",
+    "NewsletterSignup",
+    "Testimonials",
+    "ServicesHero",
+    "StylingPackages",
+    "ConsultationProcess",
+    "LookbookGallery",
+    "DesignerSpotlight",
+    "ConsultationForm",
+    "ContactInfo",
+    "PricingTiers",
+    "GiftCards",
+    "BlogGrid",
+    "StyleTips",
+    "Footer"
+  ],
+  "estimatedChallenges": [
+    {
+      "component": "ProductCategories",
+      "challenge": "Implementing smooth filtering with hover effects and state management",
+      "mitigation": "Use React state for active filter, map through filtered products with proper keys, CSS transitions for hover effects"
+    },
+    {
+      "component": "LookbookGallery",
+      "challenge": "Creating masonry/grid layout with modal views and filtering",
+      "mitigation": "Use CSS Grid with responsive columns, implement modal with portal, filter state management"
+    },
+    {
+      "component": "InstagramFeed",
+      "challenge": "Instagram API integration and real-time feed display",
+      "mitigation": "For demo, use static placeholder images with Instagram-style layout. Note that real integration would require Instagram Basic Display API"
+    },
+    {
+      "component": "ConsultationForm",
+      "challenge": "Multi-field form with validation, conditional fields based on selections",
+      "mitigation": "Use controlled components with useState, implement validation logic, conditional rendering for budget/occasion fields"
+    },
+    {
+      "component": "PricingTiers",
+      "challenge": "Comparison layout with feature lists and hover effects",
+      "mitigation": "Use grid/flex layout, map through tier data, highlight recommended package, smooth hover transitions"
+    },
+    {
+      "component": "Hero",
+      "challenge": "Full-screen hero with background image, overlay, and CTA positioning",
+      "mitigation": "Use CSS background-image with overlay, flexbox for centered content, responsive font sizing"
+    },
+    {
+      "component": "Navigation",
+      "challenge": "Sticky header with transparent-to-solid transition on scroll",
+      "mitigation": "Use useEffect with scroll listener, conditional className based on scroll position"
+    },
+    {
+      "component": "NewsletterSignup",
+      "challenge": "Reusable component appearing on multiple pages with form handling",
+      "mitigation": "Create single component, handle form submission with preventDefault, show success message"
+    }
+  ],
+  "fixerContext": {
+    "expectedStructure": "Simple Next.js app. Components in components/ folder at root. app/page.tsx imports from ../components/",
+    "importPaths": "Use '../components/ComponentName' from app/page.tsx",
+    "commonIssues": [
+      "Missing 'use client' directive for interactive components (forms, filters, modals)",
+      "Image import paths - ensure proper relative paths for Next.js Image component",
+      "Hover effects requiring CSS modules or Tailwind classes",
+      "Form state management needing useState hooks",
+      "Filter functionality requiring state and event handlers",
+      "Modal implementations needing conditional rendering",
+      "Instagram feed being static placeholders, not live API",
+      "Responsive grid layouts for galleries and product grids",
+      "Consistent styling across all 6 pages - same colors, fonts, spacing",
+      "Navigation links properly connecting all pages (/ /services /portfolio /contact /pricing /blog)"
+    ],
+    "buildingGuidance": {
+      "crossPageConsistency": "All pages MUST share: (1) Same navigation component with identical styling, (2) Same footer with newsletter signup, (3) Same color variables and fonts, (4) Similar section spacing and layout patterns, (5) Consistent CTA button styles, (6) Same hover effects on images/cards",
+      "contentConnection": "Home page should mention styling services with link to /services. Services page should showcase lookbook examples linking to /portfolio. Portfolio should have CTAs to book consultations (/contact). Pricing should link to contact for booking. Blog posts should reference products and services.",
+      "componentReuse": "NewsletterSignup appears on home, blog, and footer. Testimonials appear on home and services. ProductCategories styling matches LookbookGallery styling. All forms share same input styling.",
+      "navigationStructure": "Navigation links: Home (/), Shop (dropdown: Women, Accessories, Shoes, Bags), Lookbook (/portfolio), Services (/services), Pricing (/pricing), Blog (/blog), Contact (/contact). Mobile: Hamburger menu with same links.",
+      "designSystem": "Primary color: #000000 (black), Secondary: #FFFFFF (white), Accent: #D4AF37 (gold), Neutrals: #F5F5F5, #E5E5E5, #999999. Fonts: 'Playfair Display' for headings, 'Inter' for body. Spacing: 4px, 8px, 16px, 24px, 32px, 48px, 64px, 96px."
+    }
+  }
+}
